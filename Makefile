@@ -9,7 +9,7 @@ check:
 	ruff check apps desktop migrations tests bench.py
 	ruff format --check apps desktop migrations tests bench.py
 	mypy apps --exclude web
-	cd apps/web && npm run check && npx prettier --check app
+	cd apps/web && npm run check && npx eslint app && npx prettier --check app
 test:
 	python -m pytest -q
 bench:

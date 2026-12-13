@@ -1,0 +1,83 @@
+# NEXUS — From intention to execution
+
+A local agent engineering lab for observable, bounded browser work. This portfolio build runs real Playwright interactions on private fixtures. It has a deterministic planner, an optional model-driven template selector and a local vision path. It is under development. Read [limitations](KNOWN_LIMITATIONS.md) before deploying.
+
+![Catalog run in Chromium](docs/demo.gif)
+
+[Desktop screenshot](docs/console.png) · [Mobile screenshot](docs/mobile.png) · [Result](docs/result.png) · [Demo guide](DEMO_GUIDE.md)
+
+## Start
+
+From the repository root with Docker Engine and Compose v2
+
+```sh
+docker compose up --build
+```
+
+Open [Playground](http://127.0.0.1:8765/), [product](http://127.0.0.1:8765/about/) or [OpenAPI](http://127.0.0.1:8765/docs). The Compose path is supplied for Linux and Windows with Docker Desktop, still awaiting a full container run. For local monitoring use `docker compose --profile monitor up --build` and [Grafana](http://127.0.0.1:3000/) Explore with `nexus_runs_total`. The desktop viewer is intended for [noVNC](http://127.0.0.1:6080/vnc.html). Never expose these ports publicly. Stop with `docker compose down`. The named database volume survives.
+
+### Native Windows 11
+
+This was the tested browser path. Use Python 3.11 or 3.12, Node.js 24 and npm. On the prepared computer, stop any previous instance before restarting. The existing build needs no npm to serve.
+
+```powershell
+Set-Location E:\Ai-eng\nexus
+.\Start-Nexus.ps1
+```
+
+For manual setup on a fresh checkout
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m playwright install chromium firefox webkit
+Set-Location apps/web
+npm.cmd ci
+npm.cmd run build
+Set-Location ../..
+.venv\Scripts\python -m alembic upgrade head
+.venv\Scripts\python -m uvicorn apps.api:app --port 8765
+```
+
+### Native Linux
+
+Install Python with venv, Node and npm, GNU Make and Playwright's browser system libraries. In a clean checkout run
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+make setup
+make serve
+```
+
+Run one API process. Native mode uses SQLite and does not automate your desktop. For PostgreSQL supply DATABASE_URL using postgresql+psycopg, then run Alembic before starting. Use a fresh database. Opening an unmigrated database via the API creates tables without Alembic metadata.
+
+## Local and optional cloud inference
+
+Demo requires no key. For Local AI, set OLLAMA_MODEL to an exact installed tag from `ollama list` before launch. OLLAMA_URL defaults to http://127.0.0.1:11434 on native hosts. Check the [structured-output contract](https://docs.ollama.com/capabilities/structured-outputs). The goal goes to the configured endpoint. Do not enter private data.
+
+The MODELS environment variable accepts a server-side JSON array. For example, for a local OpenAI-compatible vLLM service
+
+```json
+[{"local":true,"url":"http://127.0.0.1:8000/v1","model":"installed-name","kind":"compatible","rate":0}]
+```
+
+Set OLLAMA_MODEL for the console's local selector. Compatible-only local configurations can use the API. For remote models use local=false, an HTTPS base ending in /v1, a positive conservative USD rate per million tokens, and key naming an environment variable. Use kind anthropic for /messages, or compatible for /chat/completions including [Gemini's compatible endpoint](https://ai.google.dev/gemini-api/docs/openai). Cloud requires explicit selection and budget. Pricing is an estimate. Use provider spend controls. No cloud accounts were used.
+
+## Verify
+
+With the API running on 8765 and all Playwright engines installed, in another activated shell
+
+```sh
+python -m pytest -q
+python bench.py
+python bench_vision.py
+```
+
+The last command needs a local model with vision. The CRM benchmark automatically approves writes to its disposable fixture. Never point it at another environment. Additional commands and measured results are in [TEST_REPORT](TEST_REPORT.md) and [BENCHMARK_REPORT](BENCHMARK_REPORT.md).
+
+## Engineering
+
+Python, FastAPI, Pydantic, asyncio, SQLAlchemy, Alembic, Playwright, Redis, OpenTelemetry, Prometheus. Next.js static export, React, strict TypeScript, React Flow, Recharts, Lucide, Geist, custom CSS.
+
+[Architecture](ARCHITECTURE.md) · [Decisions](DECISIONS.md) · [Implementation](IMPLEMENTATION.md) · [Security](SECURITY_REVIEW.md) · [Interview](INTERVIEW_GUIDE.md) · [Portfolio](PORTFOLIO_CASE.md) · [Roadmap](NEXT_STEPS.md)

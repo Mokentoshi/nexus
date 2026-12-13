@@ -1,0 +1,1 @@
+Use synthetic data on an isolated local host only. See [security review](SECURITY_REVIEW.md). Report issues privately to the repository maintainer with a minimal synthetic reproduction. Never attach credentials, raw private goals or private screenshots.

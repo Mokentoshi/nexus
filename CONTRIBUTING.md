@@ -1,0 +1,1 @@
+Use a fresh virtual environment and npm ci. Run make check and make test against a local test instance. Keep the fixture perimeter closed. Add a negative policy test, explicit postcondition and restart case for every new write tool. Keep measured data separate from fixture inputs. Do not commit credentials or runtime databases.
