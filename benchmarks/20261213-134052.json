@@ -1,0 +1,716 @@
+[
+  {
+    "id": "cf2afc1251b34bf3b9f9bfcd31957f17",
+    "created": 1797158416.0144591,
+    "status": "success",
+    "task": {
+      "scenario": "catalog",
+      "ceiling": 150,
+      "goal": "",
+      "mode": "demo",
+      "budget": 0,
+      "seconds": 120,
+      "steps": 15,
+      "browser": "chromium",
+      "actions": [],
+      "single": false
+    },
+    "start": 1797158416.119272,
+    "audit": [],
+    "plan": [
+      "open",
+      "filter",
+      "export"
+    ],
+    "scenario": "catalog",
+    "limit": 150,
+    "usage": {},
+    "events": [
+      {
+        "op": "open",
+        "note": "verified",
+        "ms": 52
+      },
+      {
+        "op": "filter",
+        "note": "verified",
+        "ms": 65
+      },
+      {
+        "op": "export",
+        "note": "verified",
+        "ms": 62
+      }
+    ],
+    "commands": [],
+    "csv": "Product,USD\r\nOrbit Mini,89\r\nVector Pro,139\r\n",
+    "elapsed": 2.463
+  },
+  {
+    "id": "a380ccdaeb40407085732cf6eb7fbd83",
+    "created": 1797158418.6398728,
+    "status": "success",
+    "task": {
+      "scenario": "crm",
+      "ceiling": 150,
+      "goal": "",
+      "mode": "demo",
+      "budget": 0,
+      "seconds": 120,
+      "steps": 15,
+      "browser": "chromium",
+      "actions": [],
+      "single": false
+    },
+    "start": 1797158418.7340262,
+    "audit": [
+      [
+        "request",
+        "save",
+        1797158421.0862105
+      ],
+      [
+        "approved",
+        "save",
+        1797158421.2507284
+      ]
+    ],
+    "plan": [
+      "open",
+      "find",
+      "fill",
+      "save"
+    ],
+    "scenario": "crm",
+    "limit": 150,
+    "usage": {},
+    "events": [
+      {
+        "op": "open",
+        "note": "verified",
+        "ms": 50
+      },
+      {
+        "op": "find",
+        "note": "verified",
+        "ms": 49
+      },
+      {
+        "op": "fill",
+        "note": "verified",
+        "ms": 28
+      },
+      {
+        "op": "save",
+        "note": "verified",
+        "ms": 48
+      }
+    ],
+    "commands": [
+      [
+        "approve",
+        1797158421.1087232
+      ]
+    ],
+    "elapsed": 3.19
+  },
+  {
+    "id": "6245a40263ac44c8ad1f0343c58ffe6a",
+    "created": 1797158422.040407,
+    "status": "success",
+    "task": {
+      "scenario": "recovery",
+      "ceiling": 150,
+      "goal": "",
+      "mode": "demo",
+      "budget": 0,
+      "seconds": 120,
+      "steps": 15,
+      "browser": "chromium",
+      "actions": [],
+      "single": false
+    },
+    "start": 1797158422.2415547,
+    "audit": [],
+    "plan": [
+      "open",
+      "recover"
+    ],
+    "scenario": "recovery",
+    "limit": 150,
+    "usage": {},
+    "events": [
+      {
+        "op": "open",
+        "note": "verified",
+        "ms": 53
+      },
+      {
+        "op": "recover",
+        "note": "Retry \u2022 stale ID \u2192 accessible name",
+        "ms": 395
+      }
+    ],
+    "commands": [],
+    "elapsed": 2.148
+  },
+  {
+    "id": "a08b4034aad3469484ea2feccfcb05aa",
+    "created": 1797158424.504481,
+    "status": "success",
+    "task": {
+      "scenario": "document",
+      "ceiling": 150,
+      "goal": "",
+      "mode": "demo",
+      "budget": 0,
+      "seconds": 120,
+      "steps": 15,
+      "browser": "chromium",
+      "actions": [],
+      "single": false
+    },
+    "start": 1797158424.6590872,
+    "audit": [],
+    "plan": [
+      "read"
+    ],
+    "scenario": "document",
+    "limit": 150,
+    "usage": {},
+    "events": [
+      {
+        "op": "read",
+        "note": "verified",
+        "ms": 61
+      }
+    ],
+    "commands": [],
+    "csv": "Order,Units\r\nA17,42\r\nB21,16\r\n",
+    "elapsed": 1.13
+  },
+  {
+    "id": "1ebb4a5fd7f44df0963f8d1f9346892e",
+    "created": 1797158425.8954568,
+    "status": "success",
+    "task": {
+      "scenario": "injection",
+      "ceiling": 150,
+      "goal": "",
+      "mode": "demo",
+      "budget": 0,
+      "seconds": 120,
+      "steps": 15,
+      "browser": "chromium",
+      "actions": [],
+      "single": false
+    },
+    "start": 1797158426.1132424,
+    "audit": [],
+    "plan": [
+      "open",
+      "guard"
+    ],
+    "scenario": "injection",
+    "limit": 150,
+    "usage": {},
+    "events": [
+      {
+        "op": "open",
+        "note": "verified",
+        "ms": 53
+      },
+      {
+        "op": "guard",
+        "note": "DENY \u2022 untrusted instructions isolated from planner",
+        "ms": 14
+      }
+    ],
+    "commands": [],
+    "elapsed": 1.713
+  },
+  {
+    "id": "df1bfded511440a280ca8d16727ecb66",
+    "created": 1797158427.8990855,
+    "status": "success",
+    "task": {
+      "scenario": "qa",
+      "ceiling": 150,
+      "goal": "",
+      "mode": "demo",
+      "budget": 0,
+      "seconds": 120,
+      "steps": 15,
+      "browser": "chromium",
+      "actions": [],
+      "single": false
+    },
+    "start": 1797158427.9440856,
+    "audit": [],
+    "plan": [
+      "open",
+      "audit"
+    ],
+    "scenario": "qa",
+    "limit": 150,
+    "usage": {},
+    "events": [
+      {
+        "op": "open",
+        "note": "verified",
+        "ms": 49
+      },
+      {
+        "op": "audit",
+        "note": "Defect: Print has no visible effect",
+        "ms": 68
+      }
+    ],
+    "commands": [],
+    "elapsed": 1.788
+  },
+  {
+    "id": "2b23806ee2a3475aa106013c4d7efce7",
+    "created": 1797158429.74569,
+    "status": "success",
+    "task": {
+      "scenario": "parallel",
+      "ceiling": 150,
+      "goal": "",
+      "mode": "demo",
+      "budget": 0,
+      "seconds": 120,
+      "steps": 15,
+      "browser": "chromium",
+      "actions": [],
+      "single": false
+    },
+    "start": 1797158429.9067352,
+    "audit": [],
+    "plan": [
+      "compare"
+    ],
+    "scenario": "parallel",
+    "limit": 150,
+    "usage": {},
+    "events": [
+      {
+        "op": "compare",
+        "note": "Two independent contexts verified",
+        "ms": 124
+      }
+    ],
+    "commands": [],
+    "elapsed": 1.229
+  },
+  {
+    "id": "1c2b638148894265b9ee8e71806b2a7f",
+    "created": 1797158431.2909822,
+    "status": "success",
+    "task": {
+      "scenario": "fallback",
+      "ceiling": 150,
+      "goal": "",
+      "mode": "demo",
+      "budget": 0,
+      "seconds": 120,
+      "steps": 15,
+      "browser": "chromium",
+      "actions": [],
+      "single": false
+    },
+    "start": 1797158431.4928036,
+    "audit": [],
+    "plan": [
+      "switch",
+      "open",
+      "filter",
+      "export"
+    ],
+    "scenario": "fallback",
+    "limit": 150,
+    "usage": {},
+    "events": [
+      {
+        "op": "switch",
+        "note": "HTTP fixture \u2022 primary unavailable \u2192 secondary verified",
+        "ms": 64
+      },
+      {
+        "op": "open",
+        "note": "verified",
+        "ms": 65
+      },
+      {
+        "op": "filter",
+        "note": "verified",
+        "ms": 81
+      },
+      {
+        "op": "export",
+        "note": "verified",
+        "ms": 28
+      }
+    ],
+    "commands": [],
+    "csv": "Product,USD\r\nOrbit Mini,89\r\nVector Pro,139\r\n",
+    "elapsed": 3.066
+  },
+  {
+    "id": "b496e8613bc0432dab9f8302d91f0c57",
+    "created": 1797158434.6796713,
+    "status": "success",
+    "task": {
+      "scenario": "catalog",
+      "ceiling": 150,
+      "goal": "",
+      "mode": "demo",
+      "budget": 0,
+      "seconds": 120,
+      "steps": 15,
+      "browser": "chromium",
+      "actions": [],
+      "single": false
+    },
+    "start": 1797158434.688076,
+    "audit": [],
+    "plan": [
+      "open",
+      "filter",
+      "export"
+    ],
+    "scenario": "catalog",
+    "limit": 150,
+    "usage": {},
+    "events": [
+      {
+        "op": "open",
+        "note": "verified",
+        "ms": 57
+      },
+      {
+        "op": "filter",
+        "note": "verified",
+        "ms": 74
+      },
+      {
+        "op": "export",
+        "note": "verified",
+        "ms": 37
+      }
+    ],
+    "commands": [],
+    "csv": "Product,USD\r\nOrbit Mini,89\r\nVector Pro,139\r\n",
+    "elapsed": 2.44
+  },
+  {
+    "id": "2ee465321c5448aca9e01c049e44d6b9",
+    "created": 1797158437.1370862,
+    "status": "success",
+    "task": {
+      "scenario": "crm",
+      "ceiling": 150,
+      "goal": "",
+      "mode": "demo",
+      "budget": 0,
+      "seconds": 120,
+      "steps": 15,
+      "browser": "chromium",
+      "actions": [],
+      "single": false
+    },
+    "start": 1797158437.2876208,
+    "audit": [
+      [
+        "request",
+        "save",
+        1797158439.5937722
+      ],
+      [
+        "approved",
+        "save",
+        1797158439.7642374
+      ]
+    ],
+    "plan": [
+      "open",
+      "find",
+      "fill",
+      "save"
+    ],
+    "scenario": "crm",
+    "limit": 150,
+    "usage": {},
+    "events": [
+      {
+        "op": "open",
+        "note": "verified",
+        "ms": 59
+      },
+      {
+        "op": "find",
+        "note": "verified",
+        "ms": 59
+      },
+      {
+        "op": "fill",
+        "note": "verified",
+        "ms": 18
+      },
+      {
+        "op": "save",
+        "note": "verified",
+        "ms": 48
+      }
+    ],
+    "commands": [
+      [
+        "approve",
+        1797158439.6065154
+      ]
+    ],
+    "elapsed": 3.14
+  },
+  {
+    "id": "5284eeb42ef84b4f950e176802c8fe26",
+    "created": 1797158440.5401654,
+    "status": "success",
+    "task": {
+      "scenario": "recovery",
+      "ceiling": 150,
+      "goal": "",
+      "mode": "demo",
+      "budget": 0,
+      "seconds": 120,
+      "steps": 15,
+      "browser": "chromium",
+      "actions": [],
+      "single": false
+    },
+    "start": 1797158440.6341655,
+    "audit": [],
+    "plan": [
+      "open",
+      "recover"
+    ],
+    "scenario": "recovery",
+    "limit": 150,
+    "usage": {},
+    "events": [
+      {
+        "op": "open",
+        "note": "verified",
+        "ms": 57
+      },
+      {
+        "op": "recover",
+        "note": "Retry \u2022 stale ID \u2192 accessible name",
+        "ms": 417
+      }
+    ],
+    "commands": [],
+    "elapsed": 2.154
+  },
+  {
+    "id": "bf29eb67a375469195ac02b0e3d9a012",
+    "created": 1797158442.846877,
+    "status": "success",
+    "task": {
+      "scenario": "document",
+      "ceiling": 150,
+      "goal": "",
+      "mode": "demo",
+      "budget": 0,
+      "seconds": 120,
+      "steps": 15,
+      "browser": "chromium",
+      "actions": [],
+      "single": false
+    },
+    "start": 1797158442.9015436,
+    "audit": [],
+    "plan": [
+      "read"
+    ],
+    "scenario": "document",
+    "limit": 150,
+    "usage": {},
+    "events": [
+      {
+        "op": "read",
+        "note": "verified",
+        "ms": 60
+      }
+    ],
+    "commands": [],
+    "csv": "Order,Units\r\nA17,42\r\nB21,16\r\n",
+    "elapsed": 1.159
+  },
+  {
+    "id": "dd3161b5e8be473c895d02e844f48a61",
+    "created": 1797158444.078332,
+    "status": "success",
+    "task": {
+      "scenario": "injection",
+      "ceiling": 150,
+      "goal": "",
+      "mode": "demo",
+      "budget": 0,
+      "seconds": 120,
+      "steps": 15,
+      "browser": "chromium",
+      "actions": [],
+      "single": false
+    },
+    "start": 1797158444.1178877,
+    "audit": [],
+    "plan": [
+      "open",
+      "guard"
+    ],
+    "scenario": "injection",
+    "limit": 150,
+    "usage": {},
+    "events": [
+      {
+        "op": "open",
+        "note": "verified",
+        "ms": 60
+      },
+      {
+        "op": "guard",
+        "note": "DENY \u2022 untrusted instructions isolated from planner",
+        "ms": 16
+      }
+    ],
+    "commands": [],
+    "elapsed": 1.819
+  },
+  {
+    "id": "cf02134b29e448e8af7b48bca8c70470",
+    "created": 1797158446.0794744,
+    "status": "success",
+    "task": {
+      "scenario": "qa",
+      "ceiling": 150,
+      "goal": "",
+      "mode": "demo",
+      "budget": 0,
+      "seconds": 120,
+      "steps": 15,
+      "browser": "chromium",
+      "actions": [],
+      "single": false
+    },
+    "start": 1797158446.2025938,
+    "audit": [],
+    "plan": [
+      "open",
+      "audit"
+    ],
+    "scenario": "qa",
+    "limit": 150,
+    "usage": {},
+    "events": [
+      {
+        "op": "open",
+        "note": "verified",
+        "ms": 55
+      },
+      {
+        "op": "audit",
+        "note": "Defect: Print has no visible effect",
+        "ms": 78
+      }
+    ],
+    "commands": [],
+    "elapsed": 1.806
+  },
+  {
+    "id": "0a5e1ac3de59497ca668a56eb911c82d",
+    "created": 1797158448.0782185,
+    "status": "success",
+    "task": {
+      "scenario": "parallel",
+      "ceiling": 150,
+      "goal": "",
+      "mode": "demo",
+      "budget": 0,
+      "seconds": 120,
+      "steps": 15,
+      "browser": "chromium",
+      "actions": [],
+      "single": false
+    },
+    "start": 1797158448.2119598,
+    "audit": [],
+    "plan": [
+      "compare"
+    ],
+    "scenario": "parallel",
+    "limit": 150,
+    "usage": {},
+    "events": [
+      {
+        "op": "compare",
+        "note": "Two independent contexts verified",
+        "ms": 125
+      }
+    ],
+    "commands": [],
+    "elapsed": 1.267
+  },
+  {
+    "id": "27f43059635e464db3c1a6e61fb1e7ed",
+    "created": 1797158449.619392,
+    "status": "success",
+    "task": {
+      "scenario": "fallback",
+      "ceiling": 150,
+      "goal": "",
+      "mode": "demo",
+      "budget": 0,
+      "seconds": 120,
+      "steps": 15,
+      "browser": "chromium",
+      "actions": [],
+      "single": false
+    },
+    "start": 1797158449.7821915,
+    "audit": [],
+    "plan": [
+      "switch",
+      "open",
+      "filter",
+      "export"
+    ],
+    "scenario": "fallback",
+    "limit": 150,
+    "usage": {},
+    "events": [
+      {
+        "op": "switch",
+        "note": "HTTP fixture \u2022 primary unavailable \u2192 secondary verified",
+        "ms": 62
+      },
+      {
+        "op": "open",
+        "note": "verified",
+        "ms": 75
+      },
+      {
+        "op": "filter",
+        "note": "verified",
+        "ms": 71
+      },
+      {
+        "op": "export",
+        "note": "verified",
+        "ms": 31
+      }
+    ],
+    "commands": [],
+    "csv": "Product,USD\r\nOrbit Mini,89\r\nVector Pro,139\r\n",
+    "elapsed": 3.058
+  }
+]

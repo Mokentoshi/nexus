@@ -1,4 +1,10 @@
-import time, json, pathlib, datetime, httpx, statistics
+import datetime
+import json
+import pathlib
+import statistics
+import time
+
+import httpx
 
 
 def run():
@@ -9,11 +15,20 @@ def run():
         trust_env=False,
     ) as c:
         for _ in range(2):
-            for (
-                name
-            ) in "catalog crm recovery document injection qa parallel fallback".split():
+            for name in [
+                "catalog",
+                "crm",
+                "recovery",
+                "document",
+                "injection",
+                "qa",
+                "parallel",
+                "fallback",
+            ]:
                 rid = (
-                    c.post("", json={"scenario": name}).raise_for_status().json()["id"]
+                    c.post("http://127.0.0.1:8765/api/runs", json={"scenario": name})
+                    .raise_for_status()
+                    .json()["id"]
                 )
                 while True:
                     data = c.get(rid).raise_for_status().json()

@@ -29,7 +29,7 @@ async def route(task: Task, registry=None, transport=None):
                 rate=0,
             )
         )
-    failed = []
+    failed: list[str] = []
     for opt in sorted(options, key=lambda o: o["rate"]):
         name = opt["model"]
         if (

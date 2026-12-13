@@ -1,0 +1,10 @@
+.git
+.tools
+.venv*
+**/node_modules
+**/.next
+**/out
+.env
+*.db*
+docs
+benchmarks
