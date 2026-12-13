@@ -6,6 +6,16 @@ A local agent engineering lab for observable, bounded browser work. This portfol
 
 [Desktop screenshot](docs/console.png) · [Mobile screenshot](docs/mobile.png) · [Result](docs/result.png) · [Demo guide](DEMO_GUIDE.md)
 
+## Three runs to inspect
+
+| Scenario | What to try | Evidence |
+| --- | --- | --- |
+| Catalog research | Set a budget of 100 and check the matching item against the source page. | [Result](docs/result.png) and the CSV export |
+| CRM update | Reject the proposed write in Step mode, then repeat with approval. | [Walkthrough](DEMO_GUIDE.md) and [approval boundaries](SECURITY_REVIEW.md) |
+| DOM recovery | Follow a run after the fixture changes its target ID. | [Test report](TEST_REPORT.md) and [benchmarks](BENCHMARK_REPORT.md) |
+
+Use the bundled fixtures for these runs. Demo mode requires no model key.
+
 ## Start
 
 From the repository root with Docker Engine and Compose v2
