@@ -1,0 +1,1 @@
+Single local operator. SQL durable queue with one scheduler and bounded concurrent sessions. Recover disposable browser state by replaying reads. No retry across uncertain writes. Browser requests fulfilled from fixtures only. Models choose typed capabilities, never code.
