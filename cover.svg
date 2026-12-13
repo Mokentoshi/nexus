@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img">
+<title>NEXUS — BROWSER AUTOMATION</title>
+<rect width="1200" height="280" rx="18" fill="#0b0c13"/>
+<path d="M61 75h35" stroke="#a99dff" stroke-width="5"/>
+<text x="114" y="82" font-family="monospace" font-size="21" letter-spacing="3" font-weight="bold" fill="#a99dff">BROWSER AUTOMATION</text>
+<text x="55" y="201" font-family="Arial,Helvetica,sans-serif" font-size="104" letter-spacing="-2" font-weight="bold" fill="#f5f6fc">NEXUS</text>
+<path d="M730 42H815C890 42 930 238 1010 238H1210" fill="none" stroke="#a99dff" stroke-width="2" opacity="0.3"/>
+<path d="M730 53H815C890 53 930 227 1010 227H1210" fill="none" stroke="#a99dff" stroke-width="2" opacity="0.32999999999999996"/>
+<path d="M730 64H815C890 64 930 216 1010 216H1210" fill="none" stroke="#a99dff" stroke-width="2" opacity="0.36"/>
+<path d="M730 75H815C890 75 930 205 1010 205H1210" fill="none" stroke="#a99dff" stroke-width="2" opacity="0.39"/>
+<path d="M730 86H815C890 86 930 194 1010 194H1210" fill="none" stroke="#a99dff" stroke-width="2" opacity="0.42"/>
+<path d="M730 97H815C890 97 930 183 1010 183H1210" fill="none" stroke="#a99dff" stroke-width="2" opacity="0.44999999999999996"/>
+<path d="M730 108H815C890 108 930 172 1010 172H1210" fill="none" stroke="#a99dff" stroke-width="2" opacity="0.48"/>
+<path d="M730 119H815C890 119 930 161 1010 161H1210" fill="none" stroke="#a99dff" stroke-width="2" opacity="0.51"/>
+<path d="M730 130H815C890 130 930 150 1010 150H1210" fill="none" stroke="#a99dff" stroke-width="2" opacity="0.54"/>
+<path d="M730 141H815C890 141 930 139 1010 139H1210" fill="none" stroke="#78d9ff" stroke-width="2" opacity="0.5700000000000001"/>
+<path d="M730 152H815C890 152 930 128 1010 128H1210" fill="none" stroke="#78d9ff" stroke-width="2" opacity="0.6"/>
+<path d="M730 163H815C890 163 930 117 1010 117H1210" fill="none" stroke="#78d9ff" stroke-width="2" opacity="0.6299999999999999"/>
+<path d="M730 174H815C890 174 930 106 1010 106H1210" fill="none" stroke="#78d9ff" stroke-width="2" opacity="0.6599999999999999"/>
+<path d="M730 185H815C890 185 930 95 1010 95H1210" fill="none" stroke="#78d9ff" stroke-width="2" opacity="0.69"/>
+<path d="M730 196H815C890 196 930 84 1010 84H1210" fill="none" stroke="#78d9ff" stroke-width="2" opacity="0.72"/>
+<path d="M730 207H815C890 207 930 73 1010 73H1210" fill="none" stroke="#78d9ff" stroke-width="2" opacity="0.75"/>
+<path d="M730 218H815C890 218 930 62 1010 62H1210" fill="none" stroke="#78d9ff" stroke-width="2" opacity="0.78"/>
+<path d="M730 229H815C890 229 930 51 1010 51H1210" fill="none" stroke="#78d9ff" stroke-width="2" opacity="0.81"/>
+<path d="M730 240H815C890 240 930 40 1010 40H1210" fill="none" stroke="#78d9ff" stroke-width="2" opacity="0.8400000000000001"/>
+<circle cx="811" cy="42" r="10" fill="#0b0c13" opacity="1"/>
+<circle cx="811" cy="42" r="8" stroke="#a99dff" opacity="1" fill="none" stroke-width="3"/>
+<circle cx="1080" cy="195" r="10" fill="#0b0c13" opacity="1"/>
+<circle cx="1080" cy="195" r="8" stroke="#a99dff" opacity="1" fill="none" stroke-width="3"/>
+<circle cx="1140" cy="107" r="10" fill="#0b0c13" opacity="1"/>
+<circle cx="1140" cy="107" r="8" stroke="#78d9ff" opacity="1" fill="none" stroke-width="3"/>
+<circle cx="770" cy="217" r="10" fill="#0b0c13" opacity="1"/>
+<circle cx="770" cy="217" r="8" stroke="#78d9ff" opacity="1" fill="none" stroke-width="3"/>
+</svg>

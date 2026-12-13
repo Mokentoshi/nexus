@@ -1,10 +1,14 @@
-# NEXUS — From intention to execution
+# ![NEXUS · Browser automation lab](cover.svg)
 
-A local agent engineering lab for observable, bounded browser work. This portfolio build runs real Playwright interactions on private fixtures. It has a deterministic planner, an optional model-driven template selector and a local vision path. It is under development. Read [limitations](KNOWN_LIMITATIONS.md) before deploying.
+**Inspect a browser task from plan to evidence.** NEXUS runs Playwright against local fixtures. Step through a proposed change, approve or reject it, then inspect the trace and exported result. The default planner works without a model key.
+
+[Start](#start) · [Demo guide](DEMO_GUIDE.md) · [Architecture](ARCHITECTURE.md) · [Benchmarks](BENCHMARK_REPORT.md) · [Limitations](KNOWN_LIMITATIONS.md)
 
 ![Catalog run in Chromium](docs/demo.gif)
 
-[Desktop screenshot](docs/console.png) · [Mobile screenshot](docs/mobile.png) · [Result](docs/result.png) · [Demo guide](DEMO_GUIDE.md)
+[Desktop](docs/console.png) · [Mobile](docs/mobile.png) · [Result](docs/result.png)
+
+The optional model can select a task template or inspect a local screenshot. This build is under development. Review the [limitations](KNOWN_LIMITATIONS.md) before deployment.
 
 ## Three runs to inspect
 
@@ -28,10 +32,9 @@ Open [Playground](http://127.0.0.1:8765/), [product](http://127.0.0.1:8765/about
 
 ### Native Windows 11
 
-This was the tested browser path. Use Python 3.11 or 3.12, Node.js 24 and npm. On the prepared computer, stop any previous instance before restarting. The existing build needs no npm to serve.
+This was the tested browser path. Use Python 3.11 or 3.12, Node.js 24 and npm. Run the commands below from the repository root. Stop any previous instance before restarting. The launcher prepares a virtual environment and installs missing dependencies on first use. It builds the web app if needed and starts the local API.
 
 ```powershell
-Set-Location E:\Ai-eng\nexus
 .\Start-Nexus.ps1
 ```
 
