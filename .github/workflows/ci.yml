@@ -1,0 +1,34 @@
+name: Verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: integration
+        ports: ['5432:5432']
+    env:
+      DATABASE_URL: postgresql+psycopg://postgres:integration@localhost/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: make setup
+      - run: python -m playwright install-deps chromium webkit firefox
+      - run: make check
+      - run: |
+          make serve &
+          curl --retry 20 --retry-connrefused --retry-delay 1 -fsS localhost:8765/api/config
+          make test
+      - run: docker compose build
+      - run: cd apps/web && npm audit --audit-level=high
+      - run: pip install pip-audit && pip-audit -r requirements.txt
+

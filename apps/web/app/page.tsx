@@ -22,6 +22,7 @@ import {
   Sun,
   Box,
 } from "lucide-react";
+import { Metrics } from "./metrics";
 import { Graph } from "./graph";
 type Frame = {
   op: string;
@@ -36,7 +37,8 @@ type Entry = {
   id: string;
   status: string;
   scenario: string;
-  task: { mode: string; scenario: string };
+  task: { mode: string; scenario: string; perception?: string };
+  vision?: { x: number; y: number; ms: number; tokens: number };
   events?: Frame[];
   elapsed?: number;
   error?: string;
@@ -138,6 +140,7 @@ export default function Console() {
     [run, U] = useState<Entry>(),
     [list, H] = useState<Entry[]>([]),
     [error, E] = useState(""),
+    [perception, SetPath] = useState("dom"),
     [limit, A] = useState(150),
     [index, F] = useState(-1),
     [tab, T] = useState(0),
@@ -187,6 +190,7 @@ export default function Console() {
         "История",
         "Безопасность",
         "Документация",
+        "Бенчмарки",
       ]
     : [
         "Playground",
@@ -195,6 +199,7 @@ export default function Console() {
         "Run history",
         "Security",
         "Documentation",
+        "Benchmarks",
       ];
   const icons = [
     SquareTerminal,
@@ -203,6 +208,7 @@ export default function Console() {
     History,
     ShieldCheck,
     BookOpen,
+    Workflow,
   ];
   useEffect(() => {
     api("config")
@@ -227,7 +233,18 @@ export default function Console() {
     };
     return () => es.close();
   }, [id]);
+  const [results, resultsSet] = useState<Entry[]>([]);
+  useEffect(() => {
+    if (page === 6)
+      api("benchmarks")
+        .then(resultsSet)
+        .catch((e) => E(e.message));
+  }, [page]);
   function view(id: string) {
+    if (id && id === run?.id) {
+      P(0);
+      return;
+    }
     I(id);
     U(undefined);
     P(0);
@@ -242,6 +259,10 @@ export default function Console() {
         mode: actions.length ? "demo" : mode,
         goal: actions.length ? "" : goal,
         ceiling: limit,
+        perception:
+          scenario === "catalog" && mode === "demo" && !actions.length
+            ? perception
+            : "dom",
         single,
         budget,
         actions,
@@ -265,6 +286,7 @@ export default function Console() {
     plan = run?.plan || cfg?.plans[scenario] || [];
   const picker = (
     <select
+      disabled={active}
       value={scenario}
       onChange={(e) => {
         S(e.target.value);
@@ -330,7 +352,10 @@ export default function Console() {
             {page === 0 ? t("Agent Playground", "Песочница агента") : nav[page]}{" "}
             <span className="pill">
               {(run?.task.mode || mode) === "demo"
-                ? "Deterministic Demo"
+                ? (run?.task.perception ??
+                    (scenario === "catalog" ? perception : "dom")) === "dom"
+                  ? "Deterministic Demo"
+                  : "Demo + Local VLM"
                 : (run?.task.mode || mode) + " AI"}
             </span>
           </h1>
@@ -343,7 +368,14 @@ export default function Console() {
                   {t("Configuration", "Настройки")}
                 </h3>
                 <label>{t("Execution mode", "Режим")}</label>
-                <select value={mode} onChange={(e) => M(e.target.value)}>
+                <select
+                  value={mode}
+                  disabled={active}
+                  onChange={(e) => {
+                    M(e.target.value);
+                    view("");
+                  }}
+                >
                   <option value="demo">Deterministic Demo</option>
                   <option value="local" disabled={!cfg?.local}>
                     Local AI · Ollama
@@ -376,6 +408,20 @@ export default function Console() {
                     </p>
                     {scenario === "catalog" && (
                       <>
+                        <label>{t("Apply button", "Кнопка Apply")}</label>
+                        <select
+                          aria-label="Targeting"
+                          value={perception}
+                          onChange={(e) => SetPath(e.target.value)}
+                        >
+                          <option value="dom">Semantic DOM</option>
+                          <option disabled={!cfg?.local} value="hybrid">
+                            DOM → Local VLM (test)
+                          </option>
+                          <option disabled={!cfg?.local} value="vision">
+                            Local VLM · Apply
+                          </option>
+                        </select>
                         <label>{t("Maximum price ($)", "Цена до ($)")}</label>
                         <input
                           type="number"
@@ -502,6 +548,13 @@ export default function Console() {
                 ))}
                 <div className="grow" />
                 {run?.error && <pre>{run.error}</pre>}
+                {run?.vision && (
+                  <p>
+                    Local VLM · ({Math.round(run.vision.x)},{" "}
+                    {Math.round(run.vision.y)}) · {run.vision.ms}ms ·{" "}
+                    {run.vision.tokens} tokens
+                  </p>
+                )}
                 {run?.usage?.model && (
                   <p>
                     {run.usage.model} · {run.usage.tokens} tokens ·{" "}
@@ -545,15 +598,49 @@ export default function Console() {
               {picker}
               <p>
                 {t(
-                  "Template editor · drag nodes, delete and reconnect edges in original order.",
-                  "Редактор шаблонов · перемещайте узлы и восстанавливайте связи в исходном порядке.",
+                  "Add checks before the final step. Select edges and press Delete to rewire. Versions are local.",
+                  "Добавляйте проверки перед последним шагом. Delete удаляет выделенные связи. Версии хранятся в браузере.",
                 )}
               </p>
               {cfg && (
                 <Graph key={scenario} plan={cfg.plans[scenario]} run={start} />
               )}
             </div>
-          ) : page === 4 || page === 5 ? (
+          ) : page === 6 ? (
+            <>
+              <Metrics data={results} ru={ru} />
+              <p>Deterministic Demo · Chromium · python bench.py</p>
+              <a href="/api/benchmarks">JSON ↗</a>
+            </>
+          ) : page === 4 ? (
+            <div className="card">
+              <h3>
+                lab.test · {t("Only local fixtures", "Только локальные данные")}
+              </h3>
+              <p>
+                Save / Sheet →{" "}
+                {t("Approval required", "Требуется подтверждение")}
+              </p>
+              {list
+                .filter((r) =>
+                  ["running", "paused", "approval", "queued"].includes(
+                    r.status,
+                  ),
+                )
+                .map((r) => (
+                  <button
+                    key={r.id}
+                    onClick={() =>
+                      api("runs/" + r.id + "/stop", {}).catch((e) =>
+                        E(e.message),
+                      )
+                    }
+                  >
+                    Stop {r.scenario} {r.id.slice(0, 8)}
+                  </button>
+                ))}
+            </div>
+          ) : page === 5 ? (
             <div className="card">
               <h3>{t("Local operator guide", "Руководство оператора")}</h3>
               <p>
@@ -562,15 +649,18 @@ export default function Console() {
                   "Выберите каталог и запустите агента. Проверяйте DOM на каждом шаге. CRM требует подтверждения. Локальная модель выбирает шаблон и цену. Доступен только тестовый сайт. Не вводите секреты.",
                 )}
               </p>
+              <a href="/about/">NEXUS ↗</a>
               <a href="/docs">
                 OpenAPI <ArrowUpRight />
               </a>
+              <a href="/api/traces">OpenTelemetry ↗</a>
               <a href="/metrics">
                 Prometheus <ArrowUpRight />
               </a>
             </div>
           ) : (
             <>
+              {page === 1 && <Metrics data={list} ru={ru} />}
               <h3>
                 {list.filter((x) => x.status === "success").length} /{" "}
                 {list.length}{" "}

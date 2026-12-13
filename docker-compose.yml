@@ -1,4 +1,8 @@
 services:
+  redis:
+    image: redis:7-alpine
+    networks: [private]
+    command: ["redis-server","--maxmemory","64mb","--maxmemory-policy","allkeys-lru"]
   db:
     image: postgres:17-alpine
     environment:
@@ -26,6 +30,7 @@ services:
     ports: ["127.0.0.1:8765:8765"]
     networks: [private,default]
     environment:
+      REDIS_URL: redis://redis:6379/0
       DATABASE_URL: postgresql+psycopg://nexus:${DB_PASSWORD:-local-demo}@db/nexus
       DESKTOP_URL: http://desktop:8001
       OLLAMA_URL: http://host.docker.internal:11434
@@ -34,7 +39,19 @@ services:
     mem_limit: 3g
     cpus: 3
     shm_size: 512m
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles: [monitor]
+    volumes: ["./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["127.0.0.1:9090:9090"]
+  grafana:
+    image: grafana/grafana:12.1.1
+    profiles: [monitor]
+    volumes: ["./monitoring/datasource.yml:/etc/grafana/provisioning/datasources/nexus.yml:ro"]
+    ports: ["127.0.0.1:3000:3000"]
 networks:
   private: {internal: true}
 volumes:
   store: {}
+
+

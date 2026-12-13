@@ -13,5 +13,10 @@
     "recharts": "^3.11.3",
     "typescript": "^7.0.2",
     "zustand": "^5.1.0"
+  },
+  "scripts": {
+    "build": "next build --webpack",
+    "format": "prettier --write app",
+    "check": "tsc --noEmit"
   }
 }

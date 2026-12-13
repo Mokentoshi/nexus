@@ -10,6 +10,7 @@ from playwright.async_api import async_playwright
 
 from .core import Task
 from .router import route
+from .vision import click_apply
 
 PLANS = {
     "catalog": ["open", "filter", "export"],
@@ -55,7 +56,7 @@ async def execute(task: Task, state, checkpoint, control):
     if "plan" not in state:
         plan, usage = await route(task)
         actions = task.actions or PLANS[plan.scenario]
-        verify(len(actions) <= task.steps and actions in PLANS.values())
+        verify(len(actions) <= task.steps and valid_chain(plan.scenario, actions))
         state.update(
             plan=actions,
             scenario=plan.scenario,
@@ -80,7 +81,17 @@ async def execute(task: Task, state, checkpoint, control):
 
             async def intercept(r):
                 if r.request.url == origin:
-                    await r.fulfill(content_type="text/html", body=site(key))
+                    await r.fulfill(
+                        content_type="text/html",
+                        body=site(key).replace(
+                            "<button onclick",
+                            (
+                                "<button data-action=apply aria-hidden=true onclick"
+                                if task.perception == "hybrid" and key == "catalog"
+                                else "<button data-action=apply onclick"
+                            ),
+                        ),
+                    )
                 else:
                     await r.abort()
 
@@ -102,12 +113,36 @@ async def execute(task: Task, state, checkpoint, control):
                     checkpoint()
             start = time.perf_counter()
             note = "verified"
-            if op == "open":
+            if op == "wait":
+                if not replay:
+                    await asyncio.sleep(1)
+                note = "Delay 1s"
+            elif op == "validate":
+                verify(p.url == origin and await p.title() == "Atlas / " + key)
+                note = "URL and title verified"
+            elif op == "approval":
+                note = "Operator checkpoint"
+            elif op == "open":
                 await p.goto(origin)
                 verify(await p.title() == "Atlas / " + key)
             elif op == "filter":
                 await p.get_by_label("Limit").fill(str(limit))
-                await button("Apply").click()
+                if task.perception == "vision" or (
+                    task.perception == "hybrid" and not await button("Apply").count()
+                ):
+                    state["vision"] = await click_apply(p)
+                    note = (
+                        (
+                            "Missing role → VLM"
+                            if task.perception == "hybrid"
+                            else "VLM target"
+                        )
+                        + " · "
+                        + str(state["vision"]["tokens"])
+                        + " tokens"
+                    )
+                else:
+                    await button("Apply").click()
                 verify(
                     await p.locator("tr:visible").count()
                     == sum(price <= limit for _, price in items)
@@ -189,17 +224,29 @@ async def execute(task: Task, state, checkpoint, control):
                     else result["frame"]
                 )
                 state["events"].append(
-                    dict(
-                        op=op,
-                        note=note,
-                        ms=round(1000 * (time.perf_counter() - start)),
-                        frame=frame,
-                        dom=(await p.content())[:3500],
-                        aria=await p.locator("body").aria_snapshot(),
-                        url=p.url,
-                    )
+                    {
+                        "op": op,
+                        "note": note,
+                        "ms": round(1000 * (time.perf_counter() - start)),
+                        "frame": frame,
+                        "dom": (await p.content())[:3500],
+                        "aria": await p.locator("body").aria_snapshot(),
+                        "url": p.url,
+                    }
                 )
                 state.pop("intent", None)
                 checkpoint()
                 await asyncio.sleep(0.55)
         await browser.close()
+
+
+def valid_chain(key: str, actions: list[str]) -> bool:
+    template = PLANS[key]
+    return (
+        bool(actions)
+        and len(actions) <= 15
+        and actions[0] == template[0]
+        and actions[-1] == template[-1]
+        and [a for a in actions if a not in {"wait", "validate", "approval"}]
+        == template
+    )

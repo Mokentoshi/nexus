@@ -1,0 +1,227 @@
+[
+  {
+    "task": {
+      "scenario": "catalog",
+      "ceiling": 150,
+      "goal": "",
+      "mode": "demo",
+      "budget": 0,
+      "seconds": 120,
+      "steps": 15,
+      "browser": "chromium",
+      "actions": [],
+      "perception": "dom",
+      "single": false
+    },
+    "round": 0,
+    "time": "2026-12-13T10:51:15.251277+00:00",
+    "status": "success",
+    "elapsed": 2.152,
+    "vision": null,
+    "steps": 3
+  },
+  {
+    "task": {
+      "scenario": "catalog",
+      "ceiling": 150,
+      "goal": "",
+      "mode": "demo",
+      "budget": 0,
+      "seconds": 120,
+      "steps": 15,
+      "browser": "chromium",
+      "actions": [],
+      "perception": "hybrid",
+      "single": false
+    },
+    "round": 0,
+    "time": "2026-12-13T10:51:17.908189+00:00",
+    "status": "success",
+    "elapsed": 2.648,
+    "vision": {
+      "model": "hf.co/HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive:Q4_K_M",
+      "x": 468.48,
+      "y": 226.8,
+      "tokens": 636,
+      "ms": 531
+    },
+    "steps": 3
+  },
+  {
+    "task": {
+      "scenario": "catalog",
+      "ceiling": 150,
+      "goal": "",
+      "mode": "demo",
+      "budget": 0,
+      "seconds": 120,
+      "steps": 15,
+      "browser": "chromium",
+      "actions": [],
+      "perception": "vision",
+      "single": false
+    },
+    "round": 0,
+    "time": "2026-12-13T10:51:20.764824+00:00",
+    "status": "success",
+    "elapsed": 2.857,
+    "vision": {
+      "model": "hf.co/HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive:Q4_K_M",
+      "x": 468.48,
+      "y": 226.8,
+      "tokens": 636,
+      "ms": 500
+    },
+    "steps": 3
+  },
+  {
+    "task": {
+      "scenario": "catalog",
+      "ceiling": 150,
+      "goal": "",
+      "mode": "demo",
+      "budget": 0,
+      "seconds": 120,
+      "steps": 15,
+      "browser": "chromium",
+      "actions": [],
+      "perception": "dom",
+      "single": false
+    },
+    "round": 1,
+    "time": "2026-12-13T10:51:23.178494+00:00",
+    "status": "success",
+    "elapsed": 2.414,
+    "vision": null,
+    "steps": 3
+  },
+  {
+    "task": {
+      "scenario": "catalog",
+      "ceiling": 150,
+      "goal": "",
+      "mode": "demo",
+      "budget": 0,
+      "seconds": 120,
+      "steps": 15,
+      "browser": "chromium",
+      "actions": [],
+      "perception": "hybrid",
+      "single": false
+    },
+    "round": 1,
+    "time": "2026-12-13T10:51:26.096038+00:00",
+    "status": "success",
+    "elapsed": 2.918,
+    "vision": {
+      "model": "hf.co/HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive:Q4_K_M",
+      "x": 468.48,
+      "y": 226.8,
+      "tokens": 636,
+      "ms": 531
+    },
+    "steps": 3
+  },
+  {
+    "task": {
+      "scenario": "catalog",
+      "ceiling": 150,
+      "goal": "",
+      "mode": "demo",
+      "budget": 0,
+      "seconds": 120,
+      "steps": 15,
+      "browser": "chromium",
+      "actions": [],
+      "perception": "vision",
+      "single": false
+    },
+    "round": 1,
+    "time": "2026-12-13T10:51:28.972597+00:00",
+    "status": "success",
+    "elapsed": 2.877,
+    "vision": {
+      "model": "hf.co/HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive:Q4_K_M",
+      "x": 468.48,
+      "y": 226.8,
+      "tokens": 636,
+      "ms": 468
+    },
+    "steps": 3
+  },
+  {
+    "task": {
+      "scenario": "catalog",
+      "ceiling": 150,
+      "goal": "",
+      "mode": "demo",
+      "budget": 0,
+      "seconds": 120,
+      "steps": 15,
+      "browser": "chromium",
+      "actions": [],
+      "perception": "dom",
+      "single": false
+    },
+    "round": 2,
+    "time": "2026-12-13T10:51:31.083937+00:00",
+    "status": "success",
+    "elapsed": 2.111,
+    "vision": null,
+    "steps": 3
+  },
+  {
+    "task": {
+      "scenario": "catalog",
+      "ceiling": 150,
+      "goal": "",
+      "mode": "demo",
+      "budget": 0,
+      "seconds": 120,
+      "steps": 15,
+      "browser": "chromium",
+      "actions": [],
+      "perception": "hybrid",
+      "single": false
+    },
+    "round": 2,
+    "time": "2026-12-13T10:51:33.513924+00:00",
+    "status": "success",
+    "elapsed": 2.431,
+    "vision": {
+      "model": "hf.co/HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive:Q4_K_M",
+      "x": 468.48,
+      "y": 226.8,
+      "tokens": 636,
+      "ms": 343
+    },
+    "steps": 3
+  },
+  {
+    "task": {
+      "scenario": "catalog",
+      "ceiling": 150,
+      "goal": "",
+      "mode": "demo",
+      "budget": 0,
+      "seconds": 120,
+      "steps": 15,
+      "browser": "chromium",
+      "actions": [],
+      "perception": "vision",
+      "single": false
+    },
+    "round": 2,
+    "time": "2026-12-13T10:51:35.977488+00:00",
+    "status": "success",
+    "elapsed": 2.462,
+    "vision": {
+      "model": "hf.co/HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive:Q4_K_M",
+      "x": 468.48,
+      "y": 226.8,
+      "tokens": 636,
+      "ms": 328
+    },
+    "steps": 3
+  }
+]

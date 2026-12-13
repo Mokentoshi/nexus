@@ -35,6 +35,7 @@ class Task(Plan):
     steps: int = Field(default=15, ge=1, le=30)
     browser: Literal["chromium", "firefox", "webkit"] = "chromium"
     actions: list[str] = Field(default_factory=list, max_length=20)
+    perception: Literal["dom", "hybrid", "vision"] = "dom"
     single: bool = False
 
 

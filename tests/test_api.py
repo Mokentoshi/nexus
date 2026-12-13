@@ -88,3 +88,19 @@ def test_ollama(client):
         and "Orbit" in row["csv"]
         and "Vector" not in row["csv"]
     )
+
+
+def test_traces(client):
+    assert client.get("traces").status_code == 200
+
+
+def test_vision(client):
+    if not client.get("config").json()["local"]:
+        pytest.skip("no local model")
+    key = (
+        client.post("runs", json={"scenario": "catalog", "perception": "hybrid"})
+        .raise_for_status()
+        .json()["id"]
+    )
+    row = poll(client, key, "success")
+    assert row["vision"]["tokens"] and "Orbit" in row["csv"]

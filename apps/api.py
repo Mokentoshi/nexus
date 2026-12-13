@@ -1,22 +1,27 @@
 import asyncio
 import copy
 import json
+import logging
 import os
 import re
 import time
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Literal
 
+import httpx
 from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.responses import Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
+from playwright.async_api import Error as BrowserError
 from prometheus_client import Counter, generate_latest
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from .browser import PLANS, execute
+from .browser import PLANS, execute, valid_chain
 from .core import Base, Run, Task, engine
+from .telemetry import buffer, latency, tracer
 
 terminal = {"success", "failed", "stopped", "rejected"}
 jobs: dict[str, asyncio.Task] = {}
@@ -40,6 +45,9 @@ def update(id, **values):
         db.commit()
 
 
+@tracer.start_as_current_span(
+    "run", record_exception=False, set_status_on_exception=False
+)
 async def work(id):
     with Session(engine) as db:
         row = get(db, id)
@@ -56,7 +64,7 @@ async def work(id):
             with Session(engine) as db:
                 status = get(db, id).status
             if status == "running" or status == "step":
-                if op in ("save", "sheet"):
+                if op in ("save", "sheet", "approval"):
                     state["audit"].append(["request", op, time.time()])
                     checkpoint()
                     update(id, status="approval")
@@ -86,12 +94,24 @@ async def work(id):
                     state["audit"].append(["retry", type(e).__name__, time.time()])
                     await asyncio.sleep(0.4 * 2**attempt)
         status = "success"
-    except Exception as e:
+    except (
+        BrowserError,
+        OSError,
+        ValueError,
+        KeyError,
+        TypeError,
+        RuntimeError,
+        httpx.HTTPError,
+    ) as e:
+        logging.getLogger(__name__).error(
+            json.dumps({"id": id, "failure": type(e).__name__}), exc_info=False
+        )
         status = "failed"
         state["error"] = type(e).__name__ + (
             ": " + str(e) if isinstance(e, ValueError) and len(str(e)) < 90 else ""
         )
     state["elapsed"] = round(time.time() - state["start"], 3)
+    latency.observe(state["elapsed"])
     count.labels(status).inc()
     update(id, state=state, status=status)
 
@@ -132,7 +152,8 @@ async def lifespan(app):
 
 app = FastAPI(title="NEXUS", lifespan=lifespan)
 app.add_middleware(
-    TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
+    TrustedHostMiddleware,
+    allowed_hosts=["localhost", "127.0.0.1", "testserver", "nexus"],
 )
 
 
@@ -147,19 +168,30 @@ async def protect(req: Request, call_next):
     return await call_next(req)
 
 
+@app.get("/api/traces")
+async def traces():
+    return buffer.snapshot()
+
+
 @app.get("/metrics")
 async def metrics():
     return Response(generate_latest(), media_type="text/plain")
 
 
+@app.get("/api/benchmarks")
+async def benchmarks():
+    latest = max(Path("benchmarks").glob("*.json"), default=None)
+    return json.loads(latest.read_text(encoding="utf-8")) if latest else []
+
+
 @app.get("/api/config")
 async def config():
-    return dict(
-        plans=PLANS,
-        desktop=bool(os.getenv("DESKTOP_URL")),
-        local=bool(os.getenv("OLLAMA_MODEL")),
-        cloud=bool(os.getenv("MODELS")),
-    )
+    return {
+        "plans": PLANS,
+        "desktop": bool(os.getenv("DESKTOP_URL")),
+        "local": bool(os.getenv("OLLAMA_MODEL")),
+        "cloud": bool(os.getenv("MODELS")),
+    }
 
 
 @app.post("/api/runs")
@@ -171,7 +203,13 @@ async def create(
         r"password|secret|bearer |api.key|sk-|пароль", task.goal, re.IGNORECASE
     ):
         raise HTTPException(422, "Sensitive input")
-    if task.actions and task.actions != PLANS[task.scenario]:
+    if task.perception != "dom" and (
+        task.scenario != "catalog"
+        or task.mode != "demo"
+        or not os.getenv("OLLAMA_MODEL")
+    ):
+        raise HTTPException(422, "Vision requires a local catalog session")
+    if task.actions and not valid_chain(task.scenario, task.actions):
         raise HTTPException(422, "Unsupported graph")
     if task.actions and task.mode != "demo":
         raise HTTPException(422)
@@ -196,13 +234,13 @@ def detail(row, full=True):
         **(
             s
             if full
-            else dict(
-                scenario=s.get("scenario", row.task["scenario"]),
-                elapsed=s.get("elapsed"),
-                steps=len(s.get("events", [])),
-                usage=s.get("usage"),
-                error=s.get("error"),
-            )
+            else {
+                "scenario": s.get("scenario", row.task["scenario"]),
+                "elapsed": s.get("elapsed"),
+                "steps": len(s.get("events", [])),
+                "usage": s.get("usage"),
+                "error": s.get("error"),
+            }
         ),
     )
 

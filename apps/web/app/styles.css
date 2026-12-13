@@ -332,3 +332,12 @@ pre {
     gap: 7px;
   }
 }
+@media (max-width: 440px) {
+  aside {
+    gap: 0;
+    padding: 4px;
+  }
+  aside button {
+    padding: 9px;
+  }
+}

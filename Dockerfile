@@ -11,8 +11,10 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt && python -m playwright install --with-deps chromium --only-shell && useradd -m nexus
 COPY apps/*.py apps/
 COPY fixtures fixtures/
+COPY benchmarks benchmarks/
 COPY alembic.ini .
 COPY migrations migrations/
 COPY --from=web /web/out apps/web/out
 USER nexus
 CMD ["sh","-c","alembic upgrade head && exec uvicorn apps.api:app --host 0.0.0.0 --port 8765"]
+
